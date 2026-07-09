@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trae 企业版 - 智能开发平台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .hero-gradient {
+            background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .nav-blur {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.9);
+        }
+    </style>
+</head>
+<body class="bg-slate-50">
+    <nav class="nav-blur fixed w-full z-50 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 gradient-bg rounded-lg flex items-center justify-center">
+                        <i class="fas fa-code text-white text-sm"></i>
+                    </div>
+                    <span class="text-xl font-bold text-slate-800">Trae</span>
+                    <span class="text-xs bg-purple-100 text-purple-700 px-2 py-0.5 rounded-full font-medium">企业版</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#features" class="text-slate-600 hover:text-slate-900 transition">产品特性</a>
+                    <a href="#solutions" class="text-slate-600 hover:text-slate-900 transition">解决方案</a>
+                    <a href="#pricing" class="text-slate-600 hover:text-slate-900 transition">定价</a>
+                    <a href="#about" class="text-slate-600 hover:text-slate-900 transition">关于我们</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="login.html" class="text-slate-600 hover:text-slate-900 transition font-medium">登录</a>
+                    <button class="gradient-bg text-white px-5 py-2 rounded-lg font-medium hover:opacity-90 transition">
+                        免费试用
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-gradient pt-32 pb-20 px-4">
+        <div class="max-w-7xl mx-auto text-center">
+            <div class="inline-flex items-center bg-purple-50 border border-purple-200 rounded-full px-4 py-2 mb-8">
+                <span class="w-2 h-2 bg-green-500 rounded-full mr-2 animate-pulse"></span>
+                <span class="text-sm text-purple-700 font-medium">🎉 全新 3.0 版本现已发布</span>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-bold text-slate-900 mb-6 leading-tight">
+                智能驱动的<br>
+                <span class="bg-gradient-to-r from-purple-600 to-blue-500 bg-clip-text text-transparent">
+                    企业级开发平台
+                </span>
+            </h1>
+            <p class="text-xl text-slate-600 max-w-3xl mx-auto mb-10 leading-relaxed">
+                Trae 企业版为您的团队提供 AI 辅助编程、权限管理、安全审计与自定义模型集成，
+                让研发效率提升 300%，助力企业数字化转型。
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4 mb-12">
+                <button class="gradient-bg text-white px-8 py-4 rounded-xl font-semibold text-lg hover:opacity-90 transition shadow-lg shadow-purple-500/30">
+                    <i class="fas fa-rocket mr-2"></i>开始免费试用
+                </button>
+                <button class="bg-white text-slate-800 px-8 py-4 rounded-xl font-semibold text-lg border border-slate-200 hover:border-slate-300 hover:bg-slate-50 transition">
+                    <i class="fas fa-play-circle mr-2"></i>观看产品演示
+                </button>
+            </div>
+            <div class="flex justify-center items-center space-x-8 text-slate-500 text-sm">
+                <div class="flex items-center">
+                    <i class="fas fa-shield-alt mr-2 text-green-500"></i>
+                    <span>企业级安全</span>
+                </div>
+                <div class="flex items-center">
+                    <i class="fas fa-bolt mr-2 text-yellow-500"></i>
+                    <span>极速部署</span>
+                </div>
+                <div class="flex items-center">
+                    <i class="fas fa-headset mr-2 text-blue-500"></i>
+                    <span>7x24 支持</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-white border-y border-slate-100">
+        <div class="max-w-7xl mx-auto px-4">
+            <p class="text-center text-slate-500 text-sm mb-10">超过 1000+ 企业信赖并使用 Trae</p>
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-8 items-center opacity-60">
+                <div class="text-center text-2xl font-bold text-slate-400">字节跳动</div>
+                <div class="text-center text-2xl font-bold text-slate-400">阿里巴巴</div>
+                <div class="text-center text-2xl font-bold text-slate-400">腾讯</div>
+                <div class="text-center text-2xl font-bold text-slate-400">美团</div>
+                <div class="text-center text-2xl font-bold text-slate-400">京东</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="py-24 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-slate-900 mb-4">强大的产品特性</h2>
+                <p class="text-lg text-slate-600 max-w-2xl mx-auto">
+                    全方位满足企业研发需求，从代码生成到部署上线，一站式智能解决方案
+                </p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-2xl border border-slate-100 card-hover">
+                    <div class="w-14 h-14 bg-purple-100 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-robot text-2xl text-purple-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-slate-900 mb-3">AI 智能编程</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        基于大语言模型的代码补全、代码生成、代码解释和 Bug 修复，让开发效率成倍提升。
+                    </p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl border border-slate-100 card-hover">
+                    <div class="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-users-cog text-2xl text-blue-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-slate-900 mb-3">团队权限管理</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        完善的组织架构、角色权限和席位管理，支持按量计费和席位包量灵活计费模式。
+                    </p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl border border-slate-100 card-hover">
+                    <div class="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-clipboard-list text-2xl text-green-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-slate-900 mb-3">日志审计</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        完整的操作日志记录和审计追踪，满足企业合规要求，保障代码和数据安全。
+                    </p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl border border-slate-100 card-hover">
+                    <div class="w-14 h-14 bg-orange-100 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-brain text-2xl text-orange-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-slate-900 mb-3">自定义模型</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        支持集成海外模型和私有部署模型，灵活适配企业不同场景和合规需求。
+                    </p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl border border-slate-100 card-hover">
+                    <div class="w-14 h-14 bg-pink-100 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-plug text-2xl text-pink-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-slate-900 mb-3">多端支持</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        IDE 插件、CLI 命令行、桌面端、Web 端全覆盖，随时随地高效开发。
+                    </p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl border border-slate-100 card-hover">
+                    <div class="w-14 h-14 bg-cyan-100 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-puzzle-piece text-2xl text-cyan-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-slate-900 mb-3">子智能体</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        支持自定义子智能体（Subagent），可封装团队工作流，自动化处理重复性任务。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="solutions" class="py-24 px-4 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">数据说明一切</h2>
+                <p class="text-lg text-slate-400 max-w-2xl mx-auto">
+                    使用 Trae 企业版，您的团队将获得显著的效率提升
+                </p>
+            </div>
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <div class="text-5xl font-bold bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent mb-2">
+                        300%
+                    </div>
+                    <p class="text-slate-400">研发效率提升</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-5xl font-bold bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent mb-2">
+                        50%
+                    </div>
+                    <p class="text-slate-400">代码 Bug 减少</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-5xl font-bold bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent mb-2">
+                        966+
+                    </div>
+                    <p class="text-slate-400">活跃企业用户</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-5xl font-bold bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent mb-2">
+                        99.9%
+                    </div>
+                    <p class="text-slate-400">服务可用性</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing" class="py-24 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-slate-900 mb-4">灵活的定价方案</h2>
+                <p class="text-lg text-slate-600 max-w-2xl mx-auto">
+                    满足不同规模企业的需求，按需选择最合适的方案
+                </p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <div class="bg-white p-8 rounded-2xl border border-slate-200">
+                    <h3 class="text-xl font-semibold text-slate-900 mb-2">团队版</h3>
+                    <p class="text-slate-500 mb-6">适合小型团队快速起步</p>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold text-slate-900">¥99</span>
+                        <span class="text-slate-500">/人/月</span>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center text-slate-600">
+                            <i class="fas fa-check text-green-500 mr-3"></i>最多 20 人团队
+                        </li>
+                        <li class="flex items-center text-slate-600">
+                            <i class="fas fa-check text-green-500 mr-3"></i>基础 AI 编程能力
+                        </li>
+                        <li class="flex items-center text-slate-600">
+                            <i class="fas fa-check text-green-500 mr-3"></i>邮件支持
+                        </li>
+                    </ul>
+                    <button class="w-full py-3 rounded-xl border-2 border-slate-200 text-slate-700 font-medium hover:border-slate-300 transition">
+                        开始试用
+                    </button>
+                </div>
+                <div class="bg-white p-8 rounded-2xl border-2 border-purple-500 relative transform scale-105 shadow-xl">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                        <span class="gradient-bg text-white text-sm font-medium px-4 py-1 rounded-full">最受欢迎</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-slate-900 mb-2">企业版</h3>
+                    <p class="text-slate-500 mb-6">适合中大型企业</p>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold text-slate-900">¥299</span>
+                        <span class="text-slate-500">/人/月</span>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center text-slate-600">
+                            <i class="fas fa-check text-green-500 mr-3"></i>无限团队人数
+                        </li>
+                        <li class="flex items-center text-slate-600">
+                            <i class="fas fa-check text-green-500 mr-3"></i>高级 AI 模型 + 自定义模型
+                        </li>
+                        <li class="flex items-center text-slate-600">
+                            <i class="fas fa-check text-green-500 mr-3"></i>权限管理 + 日志审计
+                        </li>
+                        <li class="flex items-center text-slate-600">
+                            <i class="fas fa-check text-green-500 mr-3"></i>7x24 专属技术支持
+                        </li>
+                        <li class="flex items-center text-slate-600">
+                            <i class="fas fa-check text-green-500 mr-3"></i>SSO 单点登录
+                        </li>
+                    </ul>
+                    <button class="w-full py-3 rounded-xl gradient-bg text-white font-medium hover:opacity-90 transition">
+                        联系销售
+                    </button>
+                </div>
+                <div class="bg-white p-8 rounded-2xl border border-slate-200">
+                    <h3 class="text-xl font-semibold text-slate-900 mb-2">私有化部署</h3>
+                    <p class="text-slate-500 mb-6">适合对数据安全有极高要求</p>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold text-slate-900">定制</span>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center text-slate-600">
+                            <i class="fas fa-check text-green-500 mr-3"></i>完全私有化部署
+                        </li>
+                        <li class="flex items-center text-slate-600">
+                            <i class="fas fa-check text-green-500 mr-3"></i>定制化开发
+                        </li>
+                        <li class="flex items-center text-slate-600">
+                            <i class="fas fa-check text-green-500 mr-3"></i>专属客户成功经理
+                        </li>
+                        <li class="flex items-center text-slate-600">
+                            <i class="fas fa-check text-green-500 mr-3"></i>现场技术支持
+                        </li>
+                    </ul>
+                    <button class="w-full py-3 rounded-xl border-2 border-slate-200 text-slate-700 font-medium hover:border-slate-300 transition">
+                        咨询洽谈
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-4 gradient-bg">
+        <div class="max-w-4xl mx-auto text-center text-white">
+            <h2 class="text-4xl font-bold mb-6">准备好开始了吗？</h2>
+            <p class="text-xl opacity-90 mb-10">
+                立即注册免费试用，体验 Trae 企业版带来的研发效率革命
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <button class="bg-white text-purple-600 px-8 py-4 rounded-xl font-semibold text-lg hover:bg-opacity-90 transition">
+                    免费试用 14 天
+                </button>
+                <button class="bg-transparent text-white px-8 py-4 rounded-xl font-semibold text-lg border-2 border-white border-opacity-50 hover:bg-white hover:bg-opacity-10 transition">
+                    预约产品演示
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <footer id="about" class="bg-slate-900 text-slate-400 py-16 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-8 h-8 gradient-bg rounded-lg flex items-center justify-center">
+                            <i class="fas fa-code text-white text-sm"></i>
+                        </div>
+                        <span class="text-xl font-bold text-white">Trae</span>
+                    </div>
+                    <p class="text-sm leading-relaxed">
+                        智能驱动的企业级开发平台，助力企业提升研发效率，加速数字化转型。
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">产品</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-white transition">功能特性</a></li>
+                        <li><a href="#" class="hover:text-white transition">定价方案</a></li>
+                        <li><a href="#" class="hover:text-white transition">更新日志</a></li>
+                        <li><a href="#" class="hover:text-white transition">路线图</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">资源</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-white transition">文档中心</a></li>
+                        <li><a href="#" class="hover:text-white transition">API 参考</a></li>
+                        <li><a href="#" class="hover:text-white transition">帮助中心</a></li>
+                        <li><a href="#" class="hover:text-white transition">社区</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">联系我们</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><i class="fas fa-envelope mr-2"></i>enterprise@trae.cn</li>
+                        <li><i class="fas fa-phone mr-2"></i>400-xxx-xxxx</li>
+                    </ul>
+                    <div class="flex space-x-4 mt-6">
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-slate-700 transition">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-slate-700 transition">
+                            <i class="fab fa-weixin"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-slate-700 transition">
+                            <i class="fab fa-weibo"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center text-sm">
+                <p>&copy; 2026 Trae. All rights reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white transition">隐私政策</a>
+                    <a href="#" class="hover:text-white transition">服务条款</a>
+                    <a href="#" class="hover:text-white transition">Cookie 设置</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-8 transform scale-95 opacity-0 transition-all duration-300" id="modal-content">
+            <div class="text-center">
+                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-check text-3xl text-green-600"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-slate-900 mb-2" id="modal-title">申请成功！</h3>
+                <p class="text-slate-600 mb-6" id="modal-message">我们的销售顾问将在 1 个工作日内与您联系。</p>
+                <button onclick="closeModal()" class="w-full gradient-bg text-white py-3 rounded-xl font-medium hover:opacity-90 transition">
+                    确定
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-md');
+            } else {
+                nav.classList.remove('shadow-md');
+            }
+        });
+
+        function openModal(title, message) {
+            const modal = document.getElementById('modal');
+            const modalContent = document.getElementById('modal-content');
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-message').textContent = message;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => {
+                modalContent.classList.remove('scale-95', 'opacity-0');
+                modalContent.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('modal');
+            const modalContent = document.getElementById('modal-content');
+            modalContent.classList.remove('scale-100', 'opacity-100');
+            modalContent.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 300);
+        }
+
+        document.getElementById('modal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        document.querySelectorAll('button').forEach(btn => {
+            if (btn.textContent.includes('免费试用') || btn.textContent.includes('联系销售') || btn.textContent.includes('预约演示') || btn.textContent.includes('开始试用') || btn.textContent.includes('咨询洽谈')) {
+                btn.addEventListener('click', function() {
+                    openModal('申请已提交！', '感谢您的关注，我们的团队将尽快与您联系，为您提供专属服务。');
+                });
+            }
+        });
+
+        function animateCounters() {
+            const counters = document.querySelectorAll('.text-5xl.font-bold');
+            counters.forEach(counter => {
+                const text = counter.textContent;
+                const target = parseInt(text.replace(/[^0-9]/g, ''));
+                if (!isNaN(target) && target > 0) {
+                    let current = 0;
+                    const increment = target / 50;
+                    const suffix = text.includes('%') ? '%' : (text.includes('+') ? '+' : '');
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if (current >= target) {
+                            counter.textContent = target + suffix;
+                            clearInterval(timer);
+                        } else {
+                            counter.textContent = Math.floor(current) + suffix;
+                        }
+                    }, 30);
+                }
+            });
+        }
+
+        const observerOptions = {
+            threshold: 0.2
+        };
+
+        let statsAnimated = false;
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in');
+                    if (entry.target.textContent.includes('研发效率提升') && !statsAnimated) {
+                        statsAnimated = true;
+                        setTimeout(animateCounters, 300);
+                    }
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(20px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+            .animate-fade-in {
+                animation: fadeIn 0.6s ease-out forwards;
+            }
+        `;
+        document.head.appendChild(style);
+
+        const mobileMenuBtn = document.createElement('button');
+        mobileMenuBtn.className = 'md:hidden text-slate-600';
+        mobileMenuBtn.innerHTML = '<i class="fas fa-bars text-xl"></i>';
+        mobileMenuBtn.id = 'mobile-menu-btn';
+        
+        const navContainer = document.querySelector('nav .flex.justify-between');
+        const desktopMenu = document.querySelector('.hidden.md\\:flex');
+        
+        const mobileMenu = document.createElement('div');
+        mobileMenu.className = 'md:hidden hidden absolute top-16 left-0 right-0 bg-white border-b border-slate-200 shadow-lg';
+        mobileMenu.innerHTML = `
+            <div class="px-4 py-4 space-y-3">
+                <a href="#features" class="block py-2 text-slate-600 hover:text-slate-900">产品特性</a>
+                <a href="#solutions" class="block py-2 text-slate-600 hover:text-slate-900">解决方案</a>
+                <a href="#pricing" class="block py-2 text-slate-600 hover:text-slate-900">定价</a>
+                <a href="#about" class="block py-2 text-slate-600 hover:text-slate-900">关于我们</a>
+            </div>
+        `;
+        
+        navContainer.insertBefore(mobileMenuBtn, navContainer.lastElementChild);
+        document.querySelector('nav').appendChild(mobileMenu);
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const icon = mobileMenuBtn.querySelector('i');
+            icon.className = mobileMenu.classList.contains('hidden') ? 'fas fa-bars text-xl' : 'fas fa-times text-xl';
+        });
+        
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenuBtn.querySelector('i').className = 'fas fa-bars text-xl';
+            });
+        });
+    </script>
+</body>
+</html>

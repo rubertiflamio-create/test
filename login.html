@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录 - Trae 企业版</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .login-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+        }
+        .input-focus:focus {
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+        }
+        .btn-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+        .social-btn:hover {
+            background-color: #f8fafc;
+            border-color: #cbd5e1;
+        }
+    </style>
+</head>
+<body class="min-h-screen login-bg flex items-center justify-center p-4">
+    <div class="w-full max-w-md">
+        <div class="text-center mb-8">
+            <a href="index.html" class="inline-flex items-center space-x-2 mb-6">
+                <div class="w-10 h-10 bg-white rounded-xl flex items-center justify-center shadow-lg">
+                    <i class="fas fa-code text-purple-600 text-lg"></i>
+                </div>
+                <span class="text-2xl font-bold text-white">Trae</span>
+                <span class="text-xs bg-white/20 text-white px-2 py-0.5 rounded-full font-medium">企业版</span>
+            </a>
+            <h1 class="text-3xl font-bold text-white mb-2">欢迎回来</h1>
+            <p class="text-white/80">登录您的账户以继续使用</p>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-2xl p-8">
+            <div class="flex mb-6 bg-slate-100 rounded-xl p-1">
+                <button id="tab-account" class="flex-1 py-2.5 rounded-lg text-sm font-medium transition gradient-bg text-white" onclick="switchTab('account')">
+                    账号登录
+                </button>
+                <button id="tab-sso" class="flex-1 py-2.5 rounded-lg text-sm font-medium transition text-slate-600" onclick="switchTab('sso')">
+                    SSO 登录
+                </button>
+            </div>
+
+            <div id="form-account">
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="mb-5">
+                        <label class="block text-sm font-medium text-slate-700 mb-2">邮箱 / 手机号</label>
+                        <div class="relative">
+                            <i class="fas fa-user absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                            <input type="text" id="username" required
+                                class="w-full pl-11 pr-4 py-3 border border-slate-200 rounded-xl input-focus focus:outline-none focus:border-purple-500 transition"
+                                placeholder="请输入邮箱或手机号">
+                        </div>
+                    </div>
+
+                    <div class="mb-5">
+                        <label class="block text-sm font-medium text-slate-700 mb-2">密码</label>
+                        <div class="relative">
+                            <i class="fas fa-lock absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                            <input type="password" id="password" required
+                                class="w-full pl-11 pr-12 py-3 border border-slate-200 rounded-xl input-focus focus:outline-none focus:border-purple-500 transition"
+                                placeholder="请输入密码">
+                            <button type="button" onclick="togglePassword()" class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+                                <i id="eye-icon" class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between mb-6">
+                        <label class="flex items-center cursor-pointer">
+                            <input type="checkbox" class="w-4 h-4 rounded border-slate-300 text-purple-600 focus:ring-purple-500">
+                            <span class="ml-2 text-sm text-slate-600">记住我</span>
+                        </label>
+                        <a href="#" class="text-sm text-purple-600 hover:text-purple-700 font-medium">忘记密码？</a>
+                    </div>
+
+                    <button type="submit" id="loginBtn"
+                        class="w-full gradient-bg text-white py-3.5 rounded-xl font-semibold btn-hover transition flex items-center justify-center">
+                        <span id="btn-text">登录</span>
+                        <i id="btn-loading" class="fas fa-spinner fa-spin ml-2 hidden"></i>
+                    </button>
+                </form>
+
+                <div class="flex items-center my-6">
+                    <div class="flex-1 border-t border-slate-200"></div>
+                    <span class="px-4 text-sm text-slate-400">或使用以下方式登录</span>
+                    <div class="flex-1 border-t border-slate-200"></div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-3">
+                    <button class="social-btn flex items-center justify-center py-3 border border-slate-200 rounded-xl transition">
+                        <i class="fab fa-weixin text-green-500 text-xl"></i>
+                    </button>
+                    <button class="social-btn flex items-center justify-center py-3 border border-slate-200 rounded-xl transition">
+                        <i class="fab fa-github text-slate-800 text-xl"></i>
+                    </button>
+                    <button class="social-btn flex items-center justify-center py-3 border border-slate-200 rounded-xl transition">
+                        <i class="fas fa-building text-blue-500 text-xl"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="form-sso" class="hidden">
+                <form onsubmit="handleSSOLogin(event)">
+                    <div class="mb-5">
+                        <label class="block text-sm font-medium text-slate-700 mb-2">企业域名</label>
+                        <div class="relative">
+                            <i class="fas fa-globe absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                            <input type="text" required
+                                class="w-full pl-11 pr-4 py-3 border border-slate-200 rounded-xl input-focus focus:outline-none focus:border-purple-500 transition"
+                                placeholder="your-company.trae.cn">
+                        </div>
+                    </div>
+                    <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 mb-6">
+                        <div class="flex items-start">
+                            <i class="fas fa-info-circle text-blue-500 mt-0.5 mr-3"></i>
+                            <p class="text-sm text-blue-700">使用企业 SSO 登录，请输入您公司的专属域名。如不清楚域名，请联系您的企业管理员。</p>
+                        </div>
+                    </div>
+                    <button type="submit"
+                        class="w-full gradient-bg text-white py-3.5 rounded-xl font-semibold btn-hover transition">
+                        前往 SSO 登录
+                    </button>
+                </form>
+            </div>
+
+            <p class="text-center mt-6 text-sm text-slate-600">
+                还没有账户？
+                <a href="#" class="text-purple-600 hover:text-purple-700 font-medium">立即注册</a>
+            </p>
+        </div>
+
+        <div class="text-center mt-8 text-white/70 text-sm">
+            <p>&copy; 2026 Trae 企业版. 保留所有权利.</p>
+        </div>
+    </div>
+
+    <div id="toast" class="fixed top-4 right-4 transform translate-x-full transition-transform duration-300 z-50">
+        <div class="bg-white rounded-xl shadow-lg p-4 flex items-center space-x-3 border-l-4" id="toast-content">
+            <i id="toast-icon" class="fas fa-check-circle text-green-500 text-xl"></i>
+            <span id="toast-message" class="text-slate-700">登录成功！</span>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(tab) {
+            const tabAccount = document.getElementById('tab-account');
+            const tabSSO = document.getElementById('tab-sso');
+            const formAccount = document.getElementById('form-account');
+            const formSSO = document.getElementById('form-sso');
+
+            if (tab === 'account') {
+                tabAccount.classList.add('gradient-bg', 'text-white');
+                tabAccount.classList.remove('text-slate-600');
+                tabSSO.classList.remove('gradient-bg', 'text-white');
+                tabSSO.classList.add('text-slate-600');
+                formAccount.classList.remove('hidden');
+                formSSO.classList.add('hidden');
+            } else {
+                tabSSO.classList.add('gradient-bg', 'text-white');
+                tabSSO.classList.remove('text-slate-600');
+                tabAccount.classList.remove('gradient-bg', 'text-white');
+                tabAccount.classList.add('text-slate-600');
+                formSSO.classList.remove('hidden');
+                formAccount.classList.add('hidden');
+            }
+        }
+
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const eyeIcon = document.getElementById('eye-icon');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                eyeIcon.classList.remove('fa-eye');
+                eyeIcon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                eyeIcon.classList.remove('fa-eye-slash');
+                eyeIcon.classList.add('fa-eye');
+            }
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastContent = document.getElementById('toast-content');
+            const toastIcon = document.getElementById('toast-icon');
+            const toastMessage = document.getElementById('toast-message');
+
+            toastMessage.textContent = message;
+            
+            if (type === 'success') {
+                toastContent.className = 'bg-white rounded-xl shadow-lg p-4 flex items-center space-x-3 border-l-4 border-green-500';
+                toastIcon.className = 'fas fa-check-circle text-green-500 text-xl';
+            } else if (type === 'error') {
+                toastContent.className = 'bg-white rounded-xl shadow-lg p-4 flex items-center space-x-3 border-l-4 border-red-500';
+                toastIcon.className = 'fas fa-exclamation-circle text-red-500 text-xl';
+            }
+
+            toast.classList.remove('translate-x-full');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-x-full');
+            }, 3000);
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const btnText = document.getElementById('btn-text');
+            const btnLoading = document.getElementById('btn-loading');
+            const loginBtn = document.getElementById('loginBtn');
+
+            btnText.textContent = '登录中...';
+            btnLoading.classList.remove('hidden');
+            loginBtn.disabled = true;
+
+            setTimeout(() => {
+                btnText.textContent = '登录';
+                btnLoading.classList.add('hidden');
+                loginBtn.disabled = false;
+
+                if (username && password) {
+                    showToast('登录成功！正在跳转...', 'success');
+                    setTimeout(() => {
+                        window.location.href = 'index.html';
+                    }, 1500);
+                } else {
+                    showToast('请输入账号和密码', 'error');
+                }
+            }, 1500);
+        }
+
+        function handleSSOLogin(event) {
+            event.preventDefault();
+            showToast('正在跳转到企业 SSO...', 'success');
+        }
+    </script>
+</body>
+</html>
